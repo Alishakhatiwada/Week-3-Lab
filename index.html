@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Product Card & User Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <header class="header">
+        <h1 class="site-title">Web Store</h1>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-text">Dark Mode</span>
+        </button>
+    </header>
+
+    <main class="main-container">
+        <!-- Part 1: Product Card Section -->
+        <section class="product-section">
+            <h2 class="section-title">Featured Product</h2>
+            
+            <div class="product-card">
+                <!-- Product Image with fallback handling -->
+                <div class="product-image-container">
+                    <img 
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" 
+                        alt="Premium Smart Watch"
+                        class="product-image"
+                        id="product-image"
+                        onerror="handleImageError(this)"
+                    >
+                    <div class="image-fallback" id="image-fallback">
+                        <span class="fallback-icon">📷</span>
+                        <span class="fallback-text">Image not available</span>
+                    </div>
+                </div>
+                
+                <!-- Product Details -->
+                <div class="product-details">
+                    <h3 class="product-title">Premium Smart Watch</h3>
+                    <p class="product-description">
+                        Experience the future on your wrist. This premium smart watch features 
+                        heart rate monitoring, GPS tracking, and a stunning AMOLED display. 
+                        Water-resistant up to 50 meters.
+                    </p>
+                    <div class="product-price">$299.99</div>
+                    
+                    <!-- Add to Cart Button -->
+                    <button id="add-to-cart-btn" class="btn btn-primary add-to-cart-btn">
+                        <span class="cart-icon">🛒</span>
+                        Add to Cart
+                    </button>
+                </div>
+                
+                <!-- Success Message Container -->
+                <div id="cart-message" class="cart-message" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Part 2: User Registration Form Section -->
+        <section class="form-section">
+            <h2 class="section-title">User Registration</h2>
+            
+            <form id="registration-form" class="registration-form" novalidate>
+                <!-- Full Name Field -->
+                <div class="form-group">
+                    <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        class="form-input"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        aria-describedby="fullName-error"
+                    >
+                    <span id="fullName-error" class="error-message" role="alert"></span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        aria-describedby="email-error"
+                    >
+                    <span id="email-error" class="error-message" role="alert"></span>
+                </div>
+
+                <!-- Password Field with Toggle -->
+                <div class="form-group">
+                    <label for="password" class="form-label">Password <span class="required">*</span></label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input password-input"
+                            placeholder="Enter your password (min 8 characters)"
+                            autocomplete="new-password"
+                            aria-describedby="password-error"
+                        >
+                        <button 
+                            type="button" 
+                            class="password-toggle" 
+                            id="password-toggle"
+                            aria-label="Toggle password visibility"
+                        >
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                    <span id="password-error" class="error-message" role="alert"></span>
+                </div>
+
+                <!-- Confirm Password Field with Toggle -->
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">Confirm Password <span class="required">*</span></label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            class="form-input password-input"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            aria-describedby="confirmPassword-error"
+                        >
+                        <button 
+                            type="button" 
+                            class="password-toggle" 
+                            id="confirmPassword-toggle"
+                            aria-label="Toggle confirm password visibility"
+                        >
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                    <span id="confirmPassword-error" class="error-message" role="alert"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary submit-btn">
+                    Register Now
+                </button>
+
+                <!-- Form Success Message -->
+                <div id="form-success" class="form-success-message" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Web Store. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
